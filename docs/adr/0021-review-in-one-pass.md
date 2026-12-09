@@ -23,5 +23,5 @@ The token and minute columns sum the nine runs. All three setups found the same 
 ## Consequences
 
 - A review uses about half the output tokens, a third of the input tokens, and three quarters of the time.
-- `dev-review` no longer reads persona files. This change removed 14 of them; the commit before it has the last copy. The React lens stays, because `tracen` reads it.
+- `dev-review` no longer reads persona files. This change removed 13 of them and their `lenses.md` index; the commit before it has the last copy. The React lens stays, because `tracen` reads it.
 - The test covered one repository, six planted defects, and one model. No branch needed accessibility, React, or build-performance expertise. Every setup missed a query that runs once per invoice, so the panel caught nothing that one reviewer missed. Before you restore the panel for a model family, rerun the comparison under ADR 0007.
