@@ -1,6 +1,6 @@
 # The Imoten guide
 
-This guide takes one task from installation through verification. Most Imoten skills are explicit-only, so examples use `$skill-name`.
+This guide takes one task from installation through verification. Most Imoten skills are explicit-only, so examples use `$imoten:skill-name`.
 
 1. [Set up Imoten](./01-setup.md).
 2. [Route work through `$imoten:poteto-mode`](./02-poteto-mode.md).
@@ -22,10 +22,10 @@ $imoten:poteto-mode the export writes duplicate rows after a retry. Reproduce it
 
 The goal and the finish condition matter more than a list of tools. Poteto Mode chooses the playbook and reports any capability fallback.
 
-When you are stuck, or cannot tell which skill fits, type [`$poteto-help`](../../skills/poteto-help/SKILL.md) with your question:
+When you are stuck, or cannot tell which skill fits, type [`$imoten:poteto-help`](../../skills/poteto-help/SKILL.md) with your question:
 
 ```text
-$poteto-help which skill should I use to review this branch?
+$imoten:poteto-help which skill should I use to review this branch?
 ```
 
 It answers, hands you a prompt to send, and links the skill or guide page the answer came from. It does not start the work, because a run spends real tokens, so you send the prompt when you are ready.

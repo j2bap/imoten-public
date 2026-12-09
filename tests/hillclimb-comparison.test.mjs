@@ -236,15 +236,15 @@ test("rejects an unsupported derived token metric", () => {
   }), /metric must be one of input_tokens, generated_tokens, elapsed_ms/u);
 });
 
-test("generated tokens include answer and reasoning tokens", () => {
+test("generated tokens count reasoning once because output tokens include it", () => {
   const rows = [];
   for (let replicate = 1; replicate <= 3; replicate += 1) {
     const baseline = row({ treatment: "baseline", replicate });
-    baseline.metrics.usage.output_tokens = 20;
-    baseline.metrics.usage.reasoning_output_tokens = 80;
+    baseline.metrics.usage.output_tokens = 100;
+    baseline.metrics.usage.reasoning_output_tokens = 10;
     const candidate = row({ treatment: "candidate", replicate });
-    candidate.metrics.usage.output_tokens = 30;
-    candidate.metrics.usage.reasoning_output_tokens = 50;
+    candidate.metrics.usage.output_tokens = 80;
+    candidate.metrics.usage.reasoning_output_tokens = 60;
     rows.push(baseline, candidate);
   }
 

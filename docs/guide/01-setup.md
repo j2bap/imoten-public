@@ -23,17 +23,17 @@ In Claude Code, run `/plugin marketplace add j2bap/imoten-public`, then `/plugin
 Open a repository and ask for a read-only trace:
 
 ```text
-$how explain how this repository validates plugin metadata.
+$imoten:how explain how this repository validates plugin metadata.
 ```
 
-Codex resolves `$how` to the installed `imoten` namespace. The response should cite code paths and separate observed behavior from inference.
+Codex resolves `$imoten:how` to the installed `imoten` namespace. The response should cite code paths and separate observed behavior from inference.
 
 ## Pick your models
 
 Run bare setup in a new task:
 
 ```text
-$setup-pstack
+$imoten:setup-pstack
 ```
 
 The personal profile uses the host-provided native Codex catalog and writes a
@@ -87,7 +87,7 @@ Imoten spends extra tokens on subagents and review panels. That's the price of t
 The plugin works without custom profiles. To add them, run:
 
 ```text
-$setup-pstack install agents for this project.
+$imoten:setup-pstack install agents for this project.
 ```
 
 Choose `project` or `user` scope when asked. Project scope writes `.codex/agents/*.toml`. User scope writes `$CODEX_HOME/agents/*.toml`. Setup scans both locations for duplicate agent names and refuses to overwrite unowned files.
@@ -98,12 +98,12 @@ The result includes the written paths, receipt path, hashes, and configuration s
 
 ## Remove or upgrade owned profiles
 
-Invoke `$setup-pstack` with an explicit action and scope:
+Invoke `$imoten:setup-pstack` with an explicit action and scope:
 
 ```text
-$setup-pstack inspect agents for this project.
-$setup-pstack upgrade agents for this project.
-$setup-pstack uninstall agents for this project.
+$imoten:setup-pstack inspect agents for this project.
+$imoten:setup-pstack upgrade agents for this project.
+$imoten:setup-pstack uninstall agents for this project.
 ```
 
 Upgrade and uninstall touch only receipted files whose current hashes still match. A changed or relocated file produces `review-required` and remains untouched.

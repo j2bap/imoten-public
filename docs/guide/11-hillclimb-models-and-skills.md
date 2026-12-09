@@ -23,7 +23,7 @@ Write one JSON object per run to a JSONL file. A historical run can use `null` f
 {"treatment":"sol-high","case":"fix-small-bug","replicate":1,"run_id":"6a49f335-0945-438f-a9eb-b3e9965aa3fd","metrics":{"model":"gpt-5.6-sol","reasoning_effort":"high","elapsed_ms":221000,"usage":{"input_tokens":13250,"cached_input_tokens":5000,"cache_write_input_tokens":0,"output_tokens":3200,"reasoning_output_tokens":800},"tools":{"total":9,"failed":0}},"quality_score":0.94,"pass":true}
 ```
 
-Use `input_tokens` for skill prompt tests. Use `generated_tokens` or `elapsed_ms` for model and effort tests. `generated_tokens` adds answer and reasoning tokens. Keep the raw fields in the report so you can diagnose changes. Do not subtract cache-write tokens when you compare prompt size. New prompt text can appear there.
+Use `input_tokens` for skill prompt tests. Use `generated_tokens` or `elapsed_ms` for model and effort tests. `generated_tokens` is `output_tokens`. Codex output tokens already include `reasoning_output_tokens`, so the command does not add them again. Keep the raw fields in the report so you can diagnose changes. Do not subtract cache-write tokens when you compare prompt size. New prompt text can appear there.
 
 ## Compare treatments
 

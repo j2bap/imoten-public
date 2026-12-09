@@ -102,7 +102,7 @@ function metricValue(row, metric) {
     return row.metrics.elapsed_ms;
   }
   if (metric === "generated_tokens") {
-    return row.metrics.usage.output_tokens + row.metrics.usage.reasoning_output_tokens;
+    return row.metrics.usage.output_tokens;
   }
   return row.metrics.usage[metric];
 }
