@@ -7,7 +7,7 @@
   "scripts": {
     "test": "npm run verify:release",
     "test:offline": "node --test $(find tests -maxdepth 1 -name '*.test.mjs' ! -name 'installed-plugin-smoke.test.mjs' | sort)",
-    "test:bun": "bun test --cwd skills/poteto-mode/scripts check-plan orch watch-pr",
+    "test:bun": "bun test --cwd skills/poteto-mode/scripts watch-pr",
     "typecheck": "bun run --cwd skills/poteto-mode/scripts typecheck",
     "compatibility:check": "node scripts/generate-compatibility-report.mjs --check && for d in compatibility/plugins/*/; do node scripts/generate-compatibility-report.mjs --check --lock \"${d}upstream.lock.json\" --map \"${d}map.json\" --output \"${d}report.md\" || exit 1; done",
     "hillclimb:compare": "node evals/compare-hillclimb.mjs",

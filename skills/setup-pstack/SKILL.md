@@ -67,3 +67,5 @@ node scripts/manage-agents.mjs uninstall --scope project --project-root <repo>
 The helper uses the active `CODEX_HOME`. Pass `--user-home <home>` to target a different home with its default `.codex` directory, or pass `--codex-home <codex-home>` to target an exact Codex state root.
 
 `install` refreshes the generated catalog before it writes profiles. It supports direct DeepSeek only. Add `--profile <json-file>` only for explicit custom pairs. The helper writes an exact pair for every profile and stops when a live request or served-model check fails. On a collision or `review-required`, show the exact paths and stop.
+
+For `Arena cross-judges`, order exact proven pairs by preference. Arena tries a different model family from the parent and skips judging if no eligible pair can run.

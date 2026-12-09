@@ -1,6 +1,6 @@
 ---
 name: dev-review
-description: Run an evidence-based pre-merge review when correctness, contracts, security, performance, or architecture need scrutiny. For a two-lane deep audit use thermos. To review, fix, and open a PR use review-and-ship.
+description: Run an evidence-based pre-merge review when correctness, contracts, security, performance, or architecture need scrutiny. To review, fix, and open a PR use review-and-ship.
 ---
 
 # Dev review

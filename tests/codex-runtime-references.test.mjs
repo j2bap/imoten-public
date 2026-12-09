@@ -81,11 +81,12 @@ test("setup and runtime share the upstream-compatible model role rule", async ()
     assert.match(roles, new RegExp(model.replaceAll(".", "\\.")));
   }
   for (const panel of [
-    "Arena runners", "Arena cross-judges", "Architect runners",
+    "Arena runners", "Arena cross-judges",
     "Interrogate reviewers", "Independent verifiers",
   ]) {
     assert.match(roles, new RegExp("`" + panel + "`"));
   }
+  assert.doesNotMatch(roles, /Architect runners/);
   assert.doesNotMatch(roles, /\| OpenAI \| `gpt-5\.5` \|/);
   assert.doesNotMatch(roles, /\| Google \| `gemini-3\.[5-7]-flash` \|/);
   assert.doesNotMatch(roles, /\| xAI \| `grok-4\.5` \|/);
@@ -138,7 +139,6 @@ test("ready workflow lanes use the typed classifier with deterministic safety ga
   const poteto = await fs.readFile(path.join(skillsRoot, "poteto-mode", "SKILL.md"), "utf8");
   const runtime = await fs.readFile(path.join(skillsRoot, "poteto-mode", "references", "codex-agent-runtime.md"), "utf8");
   const why = await fs.readFile(path.join(skillsRoot, "why", "SKILL.md"), "utf8");
-  const how = await fs.readFile(path.join(skillsRoot, "how", "SKILL.md"), "utf8");
   const swarm = await fs.readFile(path.join(skillsRoot, "swarm", "SKILL.md"), "utf8");
 
   assert.match(poteto, /ready-lane gate/);
@@ -154,8 +154,6 @@ test("ready workflow lanes use the typed classifier with deterministic safety ga
   assert.match(runtime, /recompute readiness and refill/);
   assert.match(runtime, /sequential-parent/);
   assert.doesNotMatch(why, /Default to the full parallel investigation/);
-  assert.match(why, /at\s+most two independent read-only investigators/);
-  assert.match(how, /at\s+most two ready\s+explorers/);
   assert.match(swarm, /at most two ready workers/);
 });
 
@@ -168,7 +166,6 @@ test("ordinary Poteto work keeps one parent context owner", async () => {
   assert.match(runtime, /The parent owns design, implementation, verification, and the final report/);
   assert.match(runtime, /Ordinary work uses one delegation level/);
   assert.match(how, /the parent explores and explains in one pass/);
-  assert.match(how, /Synthesize in the parent/);
   assert.doesNotMatch(how, /How explainer/);
   assert.match(feature, /Keep code-coupled work in the parent/);
   assert.match(bugFix, /Keep the evidence and the edit in one context/);
@@ -253,8 +250,8 @@ test("all playbooks and orchestrated skills cite the runtime contract", async ()
   }
 
   const orchestrated = [
-    "architect", "arena", "automate-me", "blast-radius", "create-verification-skill",
-    "figure-it-out", "how", "interrogate", "maintain-verification-skill", "no-comments",
+    "arena", "automate-me", "blast-radius", "create-verification-skill",
+    "figure-it-out", "how", "interrogate", "maintain-verification-skill", "no-comments", "no-prose",
     "recall", "reflect", "show-me-your-work", "swarm", "why",
   ];
   for (const name of orchestrated) {
@@ -269,8 +266,6 @@ test("PR playbooks share one GitLab and GitHub forge contract", async () => {
     "babysit.md",
     "shipping.md",
     "autopilot-full.md",
-    "autopilot-stack.md",
-    "multi-phase-plan.md",
   ];
 
   for (const name of playbooks) {

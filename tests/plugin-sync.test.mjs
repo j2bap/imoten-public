@@ -3,9 +3,16 @@ import test from "node:test";
 
 import {
   buildSyncPlan,
+  cachebusterVersion,
   parseProfiles,
   resolveProfileHomes,
 } from "../scripts/sync-local-plugin.mjs";
+
+test("cachebuster keeps the base version and stamps the UTC time", () => {
+  const now = new Date("2026-12-09T16:29:01.456Z");
+  assert.equal(cachebusterVersion("0.2.0+codex.20261015162901", now), "0.2.0+codex.20261209162901");
+  assert.equal(cachebusterVersion("0.2.0", now), "0.2.0+codex.20261209162901");
+});
 
 test("profile selection defaults to the isolated personal Codex home", () => {
   assert.deepEqual(parseProfiles(), ["personal"]);

@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const EXPECTED_SKILL_COUNT = 82;
+export const EXPECTED_SKILL_COUNT = 83;
 export const SKILL_IDENTITY_LIMIT = 64;
 // Upstream auto-trigger skills that Poteto Mode does not route. Every other
 // skill is explicit-only; routed skills reach Poteto Mode through task-routing.md (ADR 0017).

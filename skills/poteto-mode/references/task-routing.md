@@ -4,20 +4,18 @@ Read only the sections that match the task. Then open the named skill or playboo
 
 For any workflow that emits a confidence-bearing semantic classification, the parent must apply [`jev-decision-protocol.md`](jev-decision-protocol.md) before acting. This includes route, triage, severity, risk, priority, effort, and pattern-maturity labels. The protocol owns provider order and the fallback when a provider is absent. Exact deterministic predicates that emit no confidence stay local. The parent still owns evidence, authority, proof, and dispatch.
 
-Every check, lane, and review result uses the tokens in [`verdicts.md`](verdicts.md). That file owns check verdicts, the clean-aggregate rule, finding severities, and review verdicts.
+Check, lane, and review results use the tokens in [`verdicts.md`](verdicts.md) unless the skill names its own. That file owns check verdicts, the clean-aggregate rule, finding severities, and review verdicts.
 
 ## Workflow triggers
 
-- Unfamiliar or cross-cutting change, architecture decision, or "are we sure?". Use `how`. Skip it for a narrow change with named files and an obvious local flow.
 - A UI and a long-lived process share one mutable config object. Test rejected saves and failed refreshes. Keep the last good state and show the error. After a successful save, reload into the same object.
 - An observable design or behavior fork. Use the Prototype playbook and let evidence decide. Keep a read-only Investigation as an investigation when its deliverable is a cited answer.
 - Stateful code or a repeated data shape. Use `principle-model-the-domain`.
 - A new API boundary, ownership change, or design with several viable shapes. Use `architect`.
 - Parallel coverage, race, gauntlet, or exploration. Use `swarm`. Use `arena` for competing designs or code with selection and grafting.
 - A contested design. Use `interrogate` before shipping.
-- A nontrivial multi-step or parallel task. Write the throughput checkpoint from the matched playbook.
 - A commit. Run `$deslop` on the diff.
-- A correctness and risk review. Use `dev-review`. Use `$thermos` for a deep bug, security, and maintainability audit, or `$thermo-nuclear-review` for the bug and security audit alone. Use `thermo-nuclear-code-quality-review` only for an explicitly harsh maintainability audit. Use `ponytail-review` only when the user asks for an over-engineering review.
+- A correctness and risk review. Use `dev-review`. Use `ponytail-review` only when the user asks for an over-engineering review.
 - A React component, hook, context, or rendering change. Use `tracen` after implementation and before the final review or commit.
 - An explicit comment audit, or a pre-merge review where comment debt can hide constraints. Use `no-comments` before the review.
 - A shipping UI, IDE, or CLI task. Use the project's own verify skill when one exists, else `$control-ui` for web, IDE, or Electron UI and `$control-cli` for a CLI or TUI. Every playbook that says "the control skill" means this choice. Reproduce a bug on the same surface. If live control is unavailable, do not claim live proof.
@@ -31,8 +29,7 @@ Every check, lane, and review result uses the tokens in [`verdicts.md`](verdicts
 - An open PR that is hard to review. Use `$make-pr-easy-to-review`.
 - A CLI that agents will run. Design or review it with `$cli-for-agents`.
 - A Bugbot or agentic security comment. Triage it with [`bugbot-triage.md`](bugbot-triage.md). Fix real issues and dismiss noise with evidence.
-- A broken skill during other work. Fix it in its own PR when authorized. Do not hide the failure.
-- Long, autonomous, multi-phase work, or a task the user leaves for later review. Use `figure-it-out` and `show-me-your-work`. Use Orchestrate only for a standing multi-day program.
+- Long, autonomous, multi-phase work, or a task the user leaves for later review. Use `figure-it-out` and `show-me-your-work`.
 - A Codex-owned non-semantic codename. Use `umamusume-naming`. Preserve user, repository, product, API, ticket, and domain names.
 
 ## Principle routes
@@ -77,7 +74,7 @@ Read a principle leaf only when its trigger matches. Cite only principles read i
 
 ## Playbook routes
 
-For nontrivial multi-step work, put the matched playbook steps before task-specific todos. Record a skipped step with one reason. A narrow task can run its relevant steps directly.
+Copy the matched playbook's steps into the todo list first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to `figure-it-out`.
 
 | Task | Playbook |
 | --- | --- |
@@ -96,9 +93,8 @@ For nontrivial multi-step work, put the matched playbook steps before task-speci
 | PR or stack to merge-ready | [`babysit.md`](../playbooks/babysit.md) |
 | Independently verify and land | [`shipping.md`](../playbooks/shipping.md) |
 | One long task to a completion predicate | [`autonomous-run.md`](../playbooks/autonomous-run.md) |
-| Standing multi-day program | [`orchestrate.md`](../playbooks/orchestrate.md) |
 | Independent PR queue through merge | [`autopilot-full.md`](../playbooks/autopilot-full.md) |
-| One linear reviewed stack | [`autopilot-stack.md`](../playbooks/autopilot-stack.md) |
+| Verified PRs for operator review | [`autopilot-stack.md`](../playbooks/autopilot-stack.md) |
 | Resume prior work | [`session-pickup.md`](../playbooks/session-pickup.md) |
 | Suspend work for later resumption | [`pause-safely.md`](../playbooks/pause-safely.md) |
 | Multi-phase or stacked-PR plan | [`multi-phase-plan.md`](../playbooks/multi-phase-plan.md) |
@@ -106,3 +102,7 @@ For nontrivial multi-step work, put the matched playbook steps before task-speci
 | Open a requested PR | [`opening-a-pr.md`](../playbooks/opening-a-pr.md) |
 
 Use Opening a PR only when the user asked for a PR or the active workflow already owns one.
+
+## State the goal
+
+- In your first message, restate the user's goal and the smallest change that meets it, then proceed. Open each agent brief, PR `## Why`, and final report with the goal.

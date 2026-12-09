@@ -1,8 +1,8 @@
 # Set up Imoten
 
-This tutorial installs the plugin, checks skill discovery, and runs one representative skill.
+In this page you install the plugin, pick which models Imoten uses, and run your first task. Setup is one command plus a short conversation.
 
-## Install for Codex
+## Install the plugin
 
 Install the marketplace from GitHub:
 
@@ -16,16 +16,7 @@ For development, pass the absolute checkout path to `codex plugin marketplace ad
 
 `codex plugin list --json` confirms the plugin installation, but the tested Codex plugin CLI has no offline runtime skill-index command. The prompt below is the manual prompt-time discovery check; the automated release smoke validates the catalog files in the installed artifact without claiming model dispatch.
 
-## Install for Claude Code
-
-Run these commands inside Claude Code:
-
-```text
-/plugin marketplace add j2bap/imoten-public
-/plugin install imoten@j2bap-imoten
-```
-
-Restart the session after installation so Claude Code reloads the skill catalog.
+In Claude Code, run `/plugin marketplace add j2bap/imoten-public`, then `/plugin install imoten@j2bap-imoten`. Restart the session after installation so Claude Code reloads the skill catalog.
 
 ## Check one skill
 
@@ -37,17 +28,7 @@ $how explain how this repository validates plugin metadata.
 
 Codex resolves `$how` to the installed `imoten` namespace. The response should cite code paths and separate observed behavior from inference.
 
-## Run the main workflow
-
-Start with a small task whose result you can check:
-
-```text
-$imoten:poteto-mode add a --json flag to this command. Keep text output byte-identical. Verify both modes.
-```
-
-Poteto Mode should show the matched playbook steps and report the checks it ran.
-
-## Configure model roles
+## Pick your models
 
 Run bare setup in a new task:
 
@@ -96,10 +77,10 @@ The sync validates the plugin, reads the local marketplace name, changes one cac
 
 ## Keep the cost in check
 
-Imoten spends extra tokens on subagents and review panels. That is the price of the rigor. To spend fewer:
+Imoten spends extra tokens on subagents and review panels. That's the price of the rigor. To spend fewer:
 
 - Shorten a panel list. Each entry runs one subagent.
-- Use `$imoten:poteto-mode` for work that needs rigor. A small, obvious edit does not.
+- Save `$imoten:poteto-mode` for work that needs rigor. A small, obvious edit doesn't.
 
 ## Install optional agent profiles
 
@@ -126,5 +107,17 @@ $setup-pstack uninstall agents for this project.
 ```
 
 Upgrade and uninstall touch only receipted files whose current hashes still match. A changed or relocated file produces `review-required` and remains untouched.
+
+## Run your first task
+
+Pick something real but small, and describe it the way you'd describe it to a colleague:
+
+```text
+$imoten:poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
+```
+
+Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
+
+From here you can type normal follow-ups. Trusted hooks can keep Poteto Mode active for later turns in the same session. The hook state is keyed by session and project, expires, and does not authorize new actions. When hook trust or stable session context is unavailable, the mode reports `current-turn-only`, so invoke `$imoten:poteto-mode` again on a later turn. Do not assume that a prior activation survived a resume or compaction without a healthy receipt. To clear the session state, say `disable $imoten:poteto-mode`.
 
 Next: [Route work through `$imoten:poteto-mode`](./02-poteto-mode.md).

@@ -4,13 +4,13 @@ This document explains how the upstream pstack workflows map to Codex. It descri
 
 ## Skill registration
 
-The Codex manifest is [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json). The Claude Code manifest is [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json). Both hosts load the same 82 skills under `skills/`. Each skill has a `SKILL.md` manifest and Codex metadata under `agents/openai.yaml`. Run `node scripts/validate-plugin.mjs --json` to validate the catalog, metadata, identities, and resource links. Only the skills in `IMPLICIT_SKILLS` in `scripts/validate-plugin.mjs` set `allow_implicit_invocation: true`. Every other skill sets it to `false`, as [ADR 0017](adr/0017-give-each-skill-one-trigger-path.md) records.
+The Codex manifest is [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json). The Claude Code manifest is [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json). Both hosts load the same 83 skills under `skills/`. Each skill has a `SKILL.md` manifest and Codex metadata under `agents/openai.yaml`. Run `node scripts/validate-plugin.mjs --json` to validate the catalog, metadata, identities, and resource links. Only the skills in `IMPLICIT_SKILLS` in `scripts/validate-plugin.mjs` set `allow_implicit_invocation: true`. Every other skill sets it to `false`, as [ADR 0017](adr/0017-give-each-skill-one-trigger-path.md) records.
 
-The pstack 0.15.10 refresh added `poteto-help`, `correct`, `benchmark-checklist`, and `principle-explain-the-number`. The 0.15.25 refresh added `ketchup`, `sharpen`, and `in-your-own-words`. The 0.15.28 refresh added `create-formal-verification-skill` and `maintain-formal-verification-skill`.
+The pstack 0.15.10 refresh added `poteto-help`, `correct`, `benchmark-checklist`, and `principle-explain-the-number`. The 0.15.25 refresh added `ketchup`, `sharpen`, and `in-your-own-words`. The 0.15.28 refresh added `create-formal-verification-skill` and `maintain-formal-verification-skill`. The 0.15.36 refresh added `statechart` and `ketchup-video` and replaced the `orch` CLI with supported agent tools. The 0.15.51 refresh adds `no-prose` and `reframe`, and [ADR 0020](adr/0020-follow-upstream-cuts.md) removes `thermos`, `thermo-nuclear-review`, and `thermo-nuclear-code-quality-review`.
 
 Installed identities use the plugin namespace. Prompts use the explicit `$skill-name` form. Two long principle identities receive deterministic registered aliases to fit the 64-character namespaced identity limit. No skill is dropped.
 
-The 23 Poteto Mode playbooks remain ordinary Markdown resources under [`skills/poteto-mode/playbooks/`](../skills/poteto-mode/playbooks/). They are not independently registered skills.
+The 22 Poteto Mode playbooks remain ordinary Markdown resources under [`skills/poteto-mode/playbooks/`](../skills/poteto-mode/playbooks/). They are not independently registered skills.
 
 ## Yeon CLI programs
 
@@ -180,7 +180,7 @@ Connectors, browser or app control, issue trackers, chat systems, review APIs, m
 
 ## Bun scripts
 
-Plugin discovery and the Node.js tests do not require Bun. The orchestrator and watch-PR programs under [`skills/poteto-mode/scripts/`](../skills/poteto-mode/scripts/) do. Run `bun install --frozen-lockfile`, `bun test orch watch-pr`, and `bun run typecheck` from that directory before releasing changes to those programs.
+Plugin discovery and the Node.js tests do not require Bun. The watch-PR programs under [`skills/poteto-mode/scripts/`](../skills/poteto-mode/scripts/) do. Run `bun install --frozen-lockfile`, `bun test watch-pr`, and `bun run typecheck` from that directory before releasing changes to those programs.
 
 When Bun is unavailable, validation reports the missing capability. A workflow that needs those scripts must use its declared fallback or stop.
 

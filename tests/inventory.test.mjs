@@ -18,9 +18,9 @@ test("fork and upstream identities remain separate", async () => {
   ]);
   assert.equal(manifest.version.split("+", 1)[0], packageJson.version);
   assert.equal(packageJson.version, "0.2.0");
-  assert.equal(lock.source.version, "0.15.28");
-  assert.equal(lock.source.commit, "d457567332aa6989e753ea289f30ea2bfbc80bc0");
-  assert.equal(lock.inventory.fileCount, 172);
+  assert.equal(lock.source.version, "0.15.51");
+  assert.equal(lock.source.commit, "e8c120c934bfba4e95da2644a9fa573181c92bff");
+  assert.equal(lock.inventory.fileCount, 643);
 });
 
 test("inventory accounts for every upstream file, skill, and playbook", async () => {
@@ -29,8 +29,8 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     readJson("compatibility/pstack-map.json"),
     listSkillRecords(root),
   ]);
-  assert.equal(new Set(lock.files.map((entry) => entry.path)).size, 172);
-  assert.equal(compatibility.entries.length, 172);
+  assert.equal(new Set(lock.files.map((entry) => entry.path)).size, 643);
+  assert.equal(compatibility.entries.length, 643);
   assert.deepEqual(
     new Set(compatibility.entries.map((entry) => entry.upstreamPath)),
     new Set(lock.files.map((entry) => entry.path)),
@@ -40,11 +40,10 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     .map((entry) => entry.path.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1])
     .filter(Boolean)
     .sort();
-  assert.equal(upstreamSkills.length, 56);
+  assert.equal(upstreamSkills.length, 60);
   assert.equal(records.length, EXPECTED_SKILL_COUNT);
   const localExtensions = new Set([
     "dev-review",
-    "thermo-nuclear-code-quality-review",
     "advisor",
     "check-agent-compatibility",
     "check-compiler-errors",
@@ -61,8 +60,6 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     "pr-review-walkthrough",
     "review-and-ship",
     "run-smoke-tests",
-    "thermo-nuclear-review",
-    "thermos",
     "verify-this",
     "weekly-review",
     "what-did-i-get-done",
@@ -83,10 +80,10 @@ test("inventory accounts for every upstream file, skill, and playbook", async ()
     .map((entry) => entry.path.match(/^skills\/poteto-mode\/playbooks\/([^/]+)\.md$/)?.[1])
     .filter(Boolean)
     .sort();
-  assert.equal(playbooks.length, 23);
+  assert.equal(playbooks.length, 22);
 });
 
-test("behavioral coverage maps all 55 active upstream skills and all 23 playbooks", async () => {
+test("behavioral coverage maps all 59 active upstream skills and all 22 playbooks", async () => {
   const [lock, coverage, representative] = await Promise.all([
     readJson("upstream.lock.json"),
     readJson("evals/cases/coverage.yaml"),

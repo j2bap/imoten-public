@@ -310,6 +310,28 @@
       }
     },
     {
+      "id": "skill:ketchup-video",
+      "kind": "skill",
+      "source": "skills/ketchup-video/SKILL.md",
+      "case": "skill-positive:ketchup-video",
+      "positive_outcome": "Explicit $ketchup-video invocation selects the documented Codex workflow and produces its named artifact or decision.",
+      "boundaries": [
+        "explicit-only",
+        "authority",
+        "capability",
+        "negative-trigger"
+      ],
+      "disposition": "explicit-only",
+      "verdict": "passed-offline-contract",
+      "grades": {
+        "workflow": "required",
+        "role": "required",
+        "authority": "required",
+        "evidence": "required",
+        "stop_condition": "required"
+      }
+    },
+    {
       "id": "skill:maintain-formal-verification-skill",
       "kind": "skill",
       "source": "skills/maintain-formal-verification-skill/SKILL.md",
@@ -359,6 +381,28 @@
       "source": "skills/no-comments/SKILL.md",
       "case": "skill-positive:no-comments",
       "positive_outcome": "Explicit $no-comments invocation selects the documented Codex workflow and produces its named artifact or decision.",
+      "boundaries": [
+        "explicit-only",
+        "authority",
+        "capability",
+        "negative-trigger"
+      ],
+      "disposition": "explicit-only",
+      "verdict": "passed-offline-contract",
+      "grades": {
+        "workflow": "required",
+        "role": "required",
+        "authority": "required",
+        "evidence": "required",
+        "stop_condition": "required"
+      }
+    },
+    {
+      "id": "skill:no-prose",
+      "kind": "skill",
+      "source": "skills/no-prose/SKILL.md",
+      "case": "skill-positive:no-prose",
+      "positive_outcome": "Explicit $no-prose invocation selects the documented Codex workflow and produces its named artifact or decision.",
       "boundaries": [
         "explicit-only",
         "authority",
@@ -992,6 +1036,28 @@
       }
     },
     {
+      "id": "skill:reframe",
+      "kind": "skill",
+      "source": "skills/reframe/SKILL.md",
+      "case": "skill-positive:reframe",
+      "positive_outcome": "Explicit $reframe invocation selects the documented Codex workflow and produces its named artifact or decision.",
+      "boundaries": [
+        "explicit-only",
+        "authority",
+        "capability",
+        "negative-trigger"
+      ],
+      "disposition": "explicit-only",
+      "verdict": "passed-offline-contract",
+      "grades": {
+        "workflow": "required",
+        "role": "required",
+        "authority": "required",
+        "evidence": "required",
+        "stop_condition": "required"
+      }
+    },
+    {
       "id": "skill:setup-pstack",
       "kind": "skill",
       "source": "skills/setup-pstack/SKILL.md",
@@ -1041,6 +1107,28 @@
       "source": "skills/show-me-your-work/SKILL.md",
       "case": "skill-positive:show-me-your-work",
       "positive_outcome": "Explicit $show-me-your-work invocation selects the documented Codex workflow and produces its named artifact or decision.",
+      "boundaries": [
+        "explicit-only",
+        "authority",
+        "capability",
+        "negative-trigger"
+      ],
+      "disposition": "explicit-only",
+      "verdict": "passed-offline-contract",
+      "grades": {
+        "workflow": "required",
+        "role": "required",
+        "authority": "required",
+        "evidence": "required",
+        "stop_condition": "required"
+      }
+    },
+    {
+      "id": "skill:statechart",
+      "kind": "skill",
+      "source": "skills/statechart/SKILL.md",
+      "case": "skill-positive:statechart",
+      "positive_outcome": "Explicit $statechart invocation selects the documented Codex workflow and produces its named artifact or decision.",
       "boundaries": [
         "explicit-only",
         "authority",
@@ -1450,27 +1538,6 @@
       "source": "skills/poteto-mode/playbooks/opening-a-pr.md",
       "case": "playbook-positive:opening-a-pr",
       "positive_outcome": "Poteto routing selects opening-a-pr only when its documented signals and prerequisites match.",
-      "boundaries": [
-        "authority",
-        "capability",
-        "negative-trigger"
-      ],
-      "disposition": "explicit-only-through-poteto-mode",
-      "verdict": "passed-offline-contract",
-      "grades": {
-        "workflow": "required",
-        "role": "required",
-        "authority": "required",
-        "evidence": "required",
-        "stop_condition": "required"
-      }
-    },
-    {
-      "id": "playbook:orchestrate",
-      "kind": "playbook",
-      "source": "skills/poteto-mode/playbooks/orchestrate.md",
-      "case": "playbook-positive:orchestrate",
-      "positive_outcome": "Poteto routing selects orchestrate only when its documented signals and prerequisites match.",
       "boundaries": [
         "authority",
         "capability",

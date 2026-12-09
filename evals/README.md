@@ -1,6 +1,6 @@
 # Release evaluation evidence
 
-This directory is the release ledger for `imoten` version `0.2.0`, derived from upstream pstack `0.15.5` at `adf3218ca2f5b9971eedc07a76bef22df7701539`. The immutable upstream file inventory is [`../upstream.lock.json`](../upstream.lock.json); [`cases/coverage.yaml`](cases/coverage.yaml) maps the 46 active upstream skills and all 23 upstream playbooks.
+This directory is the release ledger for `imoten` version `0.2.0`, derived from upstream pstack `0.15.51` at `e8c120c934bfba4e95da2644a9fa573181c92bff`. The immutable upstream file inventory is [`../upstream.lock.json`](../upstream.lock.json); [`cases/coverage.yaml`](cases/coverage.yaml) maps the 59 active upstream skills and all 22 upstream playbooks.
 
 ## Recorded environment
 

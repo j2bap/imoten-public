@@ -44,13 +44,12 @@ function parseArgs(argv) {
     else if (arg === "--dry-run" || arg === "--check") options.dryRun = true;
     else if (arg === "--force") options.force = true;
     else if (arg === "--no-validate") options.validate = false;
-    else if (["--codex", "--marketplace-path", "--state-file", "--creator-root"].includes(arg)) {
+    else if (["--codex", "--marketplace-path", "--state-file"].includes(arg)) {
       const value = argv[++index];
       if (!value || value.startsWith("--")) throw new Error(`${arg} requires a value`);
       if (arg === "--codex") options.codex = value;
       if (arg === "--marketplace-path") options.marketplacePath = value;
       if (arg === "--state-file") options.statePath = value;
-      if (arg === "--creator-root") options.creatorRoot = value;
     }
     else if (arg === "--help") options.help = true;
     else throw new Error(`unknown argument: ${arg}`);
@@ -134,32 +133,6 @@ async function writeAtomic(file, content, mode = 0o600) {
   }
 }
 
-function creatorRootCandidates({ userHome = os.homedir(), env = process.env, explicit } = {}) {
-  const roots = [
-    explicit,
-    env.IMOTEN_PLUGIN_CREATOR_ROOT,
-    env.CODEX_HOME,
-    path.join(userHome, ".codex-personal"),
-    path.join(userHome, ".codex"),
-    path.join(userHome, ".agents"),
-  ].filter(Boolean);
-  return [...new Set(roots.map((root) => path.resolve(root)))];
-}
-
-export async function findPluginCreatorRoot(options = {}) {
-  for (const candidate of creatorRootCandidates(options)) {
-    const roots = [
-      candidate,
-      path.join(candidate, "skills", ".system", "plugin-creator"),
-      path.join(candidate, "skills", "plugin-creator"),
-    ];
-    for (const root of roots) {
-      if (await pathExists(path.join(root, "scripts", "update_plugin_cachebuster.py"))) return root;
-    }
-  }
-  throw new Error("the plugin-creator cachebuster helper was not found; pass --creator-root or install plugin-creator");
-}
-
 async function readManifest(repoRoot) {
   const manifestPath = path.join(repoRoot, ".codex-plugin", "plugin.json");
   const manifest = await readJson(manifestPath, "plugin manifest");
@@ -170,6 +143,9 @@ async function readManifest(repoRoot) {
 
 async function validateMarketplace(repoRoot, marketplacePath) {
   const marketplace = await readJson(marketplacePath, "marketplace manifest");
+  if (typeof marketplace.name !== "string" || !marketplace.name.trim()) {
+    throw new Error(`marketplace name is missing: ${marketplacePath}`);
+  }
   const entry = marketplace.plugins?.find((plugin) => plugin?.name === PLUGIN_NAME);
   if (!entry) throw new Error(`marketplace has no ${PLUGIN_NAME} entry: ${marketplacePath}`);
   if (entry.source?.source !== "local" || typeof entry.source.path !== "string") {
@@ -186,16 +162,6 @@ async function validateMarketplace(repoRoot, marketplacePath) {
     throw new Error(`marketplace ${PLUGIN_NAME} source resolves to ${sources.join(", ")}, expected ${expected}`);
   }
   return marketplace;
-}
-
-async function readMarketplaceName(creatorRoot, marketplacePath) {
-  const helper = path.join(creatorRoot, "scripts", "read_marketplace_name.py");
-  const result = await runCommand("python3", [helper, "--marketplace-path", marketplacePath], {
-    progressLabel: "reading marketplace name",
-  });
-  const name = result.stdout.trim().split(/\r?\n/u).at(-1);
-  if (!name) throw new Error(`marketplace name helper returned no name for ${marketplacePath}`);
-  return name;
 }
 
 async function sourceDigest(repoRoot) {
@@ -265,9 +231,16 @@ function parseCommandJson(output) {
   throw new Error(`command returned no JSON object: ${text.slice(0, 300)}`);
 }
 
-async function bumpCachebuster(creatorRoot, repoRoot) {
-  const helper = path.join(creatorRoot, "scripts", "update_plugin_cachebuster.py");
-  await runCommand("python3", [helper, repoRoot], { progressLabel: "updating plugin cachebuster" });
+export function cachebusterVersion(version, now = new Date()) {
+  const stamp = now.toISOString().replace(/\D/gu, "").slice(0, 14);
+  return `${version.split("+")[0]}+codex.${stamp}`;
+}
+
+async function bumpCachebuster(repoRoot) {
+  const { manifest, manifestPath } = await readManifest(repoRoot);
+  manifest.version = cachebusterVersion(manifest.version);
+  await writeAtomic(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 0o644);
+  progress(`plugin version set to ${manifest.version}`);
 }
 
 async function installForProfile({ codex, profile, codexHome, marketplaceName, manifestVersion, repoRoot }) {
@@ -323,15 +296,13 @@ async function main(argv = process.argv.slice(2)) {
   progress(`starting for ${profiles.join(", ")} profile${profiles.length === 1 ? "" : "s"}`);
   const marketplacePath = path.resolve(options.marketplacePath ?? path.join(repoRoot, ".agents", "plugins", "marketplace.json"));
   const statePath = path.resolve(options.statePath ?? path.join(repoRoot, ".audit", "plugin-sync.json"));
-  const creatorRoot = await findPluginCreatorRoot({ explicit: options.creatorRoot });
   const { manifest } = await readManifest(repoRoot);
-  await validateMarketplace(repoRoot, marketplacePath);
+  const { name: marketplaceName } = await validateMarketplace(repoRoot, marketplacePath);
   if (options.validate) {
     await runCommand(process.execPath, [path.join(repoRoot, "scripts", "validate-plugin.mjs"), "--root", repoRoot, "--no-bun-probe"], {
       progressLabel: "validating plugin",
     });
   }
-  const marketplaceName = await readMarketplaceName(creatorRoot, marketplacePath);
   progress("hashing plugin source");
   const digestStartedAt = Date.now();
   const digest = await sourceDigest(repoRoot);
@@ -364,7 +335,7 @@ async function main(argv = process.argv.slice(2)) {
 
   let { manifest: currentManifest } = await readManifest(repoRoot);
   if (plan.needs_cachebuster) {
-    await bumpCachebuster(creatorRoot, repoRoot);
+    await bumpCachebuster(repoRoot);
     ({ manifest: currentManifest } = await readManifest(repoRoot));
   }
 

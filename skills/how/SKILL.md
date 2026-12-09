@@ -7,43 +7,18 @@ description: "Explain how a codebase or subsystem works, including runtime flow,
 
 Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
 
-Explore the codebase to answer "how does X work?" questions. Produce clear architectural explanations at the level of a senior engineer onboarding onto a subsystem. Enough to build a working mental model, not annotated source code.
-
-## 1. Assess complexity
+Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
 
-- **Simple** (a single module, a small utility, a narrow question such as "how does function X work"): the parent explores and explains in one pass. Go to Step 2b.
-- **Complex** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): use parallel explorers only for independent angles. The parent writes the explanation. Go to Step 2a.
+## 1. Explain
 
-When in doubt, take the simple path.
+By default, the parent explores and explains in one pass. Work from the user's question and this brief:
 
-If grounding leaves a bounded scope or rigor choice, use [the Jev decision protocol](../poteto-mode/references/jev-decision-protocol.md) to route it. The parent still traces the code and writes the explanation.
+> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 
-## Step 2a. Explore (complex questions only)
+When the subsystem is too large to read in this session, give the question and the same brief to one read-only agent with the exact `How explorer` pair instead.
 
-Decompose the question into 2 to 4 exploration angles. Build a lane record for
-each angle. Ask the typed classifier provider to classify independence, then apply the deterministic
-dependency and write checks from the runtime contract. Start at most two ready
-explorers together. Recompute readiness and refill after each completion. If an
-angle depends on another, hold it until its dependency completes. Low-confidence
-or unavailable classifier results use the sequential-parent fallback:
+## 2. Present
 
-- Role: the exact `How explorer` pair through its configured profile or a generic agent with the same pair and the explorer prompt.
-- Access: read-only. If that pair cannot run, cover the missing angle in the parent and report the fallback.
-
-## Step 2b. Explain directly (simple questions)
-
-Trace the relevant code in the parent. Read the implementation and direct dependencies. Stop when the evidence answers the question. Then go to Step 4.
-
-## Step 3. Synthesize in the parent (complex questions only)
-
-Read every explorer report. Check disputed or important claims against the code. Resolve overlap and disagreement. Use `references/explainer-prompt.md` as the parent synthesis guide.
-
-## Step 4. Present
-
-Write the explanation in the parent. State open questions and missing evidence.
-
-## Output format
-
-The explanation uses the sections defined in `references/explainer-prompt.md`, dropping any that do not apply: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.
+Present the explanation. When an agent wrote it, light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.

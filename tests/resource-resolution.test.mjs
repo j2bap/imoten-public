@@ -15,7 +15,7 @@ test("skill resources resolve from an installed cache-like copy", async (context
   const installed = path.join(temporary, "imoten", "0.2.0");
   await fs.cp(root, installed, {
     recursive: true,
-    filter: (source) => !source.split(path.sep).includes(".git"),
+    filter: (source) => !path.relative(root, source).split(path.sep).some((part) => [".git", ".worktrees", ".audit", "node_modules"].includes(part)),
   });
 
   const report = await validatePlugin(installed, { probeBun: true });
@@ -30,10 +30,10 @@ test("a missing installed resource fails with its owning skill", async (context)
   context.after(() => fs.rm(temporary, { recursive: true, force: true }));
   await fs.cp(root, temporary, {
     recursive: true,
-    filter: (source) => !source.split(path.sep).includes(".git"),
+    filter: (source) => !path.relative(root, source).split(path.sep).some((part) => [".git", ".worktrees", ".audit", "node_modules"].includes(part)),
   });
-  await fs.rm(path.join(temporary, "skills/architect/references/design-red-flags.md"));
+  await fs.rm(path.join(temporary, "skills/dev-review/references/lenses.md"));
 
   const report = await validatePlugin(temporary, { probeBun: false });
-  assert.match(report.errors.join("\n"), /architect.*references\/design-red-flags\.md/);
+  assert.match(report.errors.join("\n"), /dev-review.*references\/lenses\.md/);
 });

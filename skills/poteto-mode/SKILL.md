@@ -15,12 +15,10 @@ Trusted hook context starts with `Poteto sticky receipt: active.` If absent, sta
 
 ## Work contract
 
-- Infer intent from evidence. Finish safe local work. Return the artifact,
+- State the intent from evidence first. Finish safe local work. Return the artifact,
   verification, and unresolved blockers.
 - Keep local work reversible. Pause for destructive or out-of-scope external
-  writes and product choices evidence cannot settle. Under full autonomy, act on
-  and report covered calls. Default operator-only calls. Explain defaults and alternatives in plain
-  words. Do not require shorthand reply tokens. Named gates and these pauses still hold.
+  writes and product choices evidence cannot settle.
 - Use a bounded probe for an observable fork.
 - Treat confidence-bearing semantic classifications as typed classifier decisions.
   [`jev-decision-protocol.md`](references/jev-decision-protocol.md) owns provider
@@ -58,8 +56,11 @@ Use the active Codex home from the trusted `Imoten runtime receipt`. Never infer
 [`references/poteto-agent-prompt.md`](references/poteto-agent-prompt.md) in
 plain briefs.
 
+When you start any agent through the runtime contract, the first line of its
+brief is `Read <path>/worker.md before anything else.`, with `<path>` the
+absolute path of this skill's folder. The operator's rules live in skills that
+only load when invoked by name, so they reach another agent no other way.
+
 ## Reply
 
-Use short declarative sentences. Do not use an em dash or a colon as a mid-sentence connector. Keep required facts, tradeoffs, choices, and next steps.
-
-State impact before implementation detail. Attach evidence or an explicit `measured`, `inferred`, or `guess` label to each claim. Link only artifacts read or produced in this session. Never hand the user a check you can run.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.

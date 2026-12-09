@@ -83,7 +83,7 @@ test("documentation links and images resolve from an installed copy", async (con
   const installed = path.join(temporary, "imoten", "0.2.0");
   await fs.cp(root, installed, {
     recursive: true,
-    filter: (source) => !source.split(path.sep).some((part) => part === ".git" || part === "node_modules"),
+    filter: (source) => !path.relative(root, source).split(path.sep).some((part) => part === ".git" || part === ".worktrees" || part === ".audit" || part === "node_modules"),
   });
 
   assert.deepEqual(await validateDocumentationLinks(installed), []);

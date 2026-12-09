@@ -1,5 +1,7 @@
 # 0015: Keep guardrails that upstream cuts for one model
 
+**Status:** Superseded on 2026-12-09 by [ADR 0020](./0020-follow-upstream-cuts.md). Imoten now takes upstream cuts and keeps only Codex adaptations and text that another active ADR requires.
+
 ## Context
 
 Upstream pstack 0.15.4 and 0.15.5 remove instructions that one frontier model

@@ -6,15 +6,10 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("the two review personas remain separate", async () => {
-  const [dev, thermo] = await Promise.all([
-    fs.readFile(path.join(root, "skills/dev-review/SKILL.md"), "utf8"),
-    fs.readFile(path.join(root, "skills/thermo-nuclear-code-quality-review/SKILL.md"), "utf8"),
-  ]);
+test("dev-review keeps its severity scale and security scope", async () => {
+  const dev = await fs.readFile(path.join(root, "skills/dev-review/SKILL.md"), "utf8");
   assert.match(dev, /`blocker`, `major`, `minor`, or `nit`/);
   assert.match(dev, /security/i);
-  assert.match(thermo, /maintainability/i);
-  assert.match(thermo, /code judo/i);
 });
 
 test("the hand-picked dev-review personas remain", async () => {

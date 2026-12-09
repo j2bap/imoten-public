@@ -77,7 +77,7 @@ test("a skill has one trigger path: explicit, routed, or implicit", async () => 
   for (const name of IMPLICIT_SKILLS) {
     assert.doesNotMatch(routing, new RegExp("\\$" + name + "\\b"), `${name} is both implicit and routed`);
   }
-  for (const name of ["poteto-mode", "setup-pstack", "thermos", "thermo-nuclear-review", "advisor", "dev-review"]) {
+  for (const name of ["poteto-mode", "setup-pstack", "advisor", "dev-review"]) {
     assert.equal(IMPLICIT_SKILLS.has(name), false, name);
   }
 });

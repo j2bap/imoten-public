@@ -1,10 +1,10 @@
 # Verdicts and severities
 
-Every Imoten skill and playbook uses these words for results. Use the exact tokens. Do not invent a synonym, and do not map words yourself when a skill already names one here.
+Imoten skills and playbooks use these words for results unless a skill names its own tokens. Use the exact tokens. Do not invent a synonym, and do not map words yourself when a skill already names one here.
 
 ## Check verdicts
 
-A check verdict reports one check, lane, verifier, or experiment. Swarm workers, shipping verifiers, autopilot lanes, plan lanes, and `figure-it-out` units all return one of these tokens.
+A check verdict reports one check, lane, verifier, or experiment. Shipping verifiers return one of these tokens. `swarm` workers and `figure-it-out` units return the tokens their skills name.
 
 | Token | Use when | Counts as a pass |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ When several checks gate one decision, the aggregate verdict is **clean** only w
 
 ## Finding severities
 
-A finding is one problem that a review reports. `dev-review`, `interrogate`, `thermo-nuclear-code-quality-review`, and audit lanes use these severities.
+A finding is one problem that a review reports. `dev-review`, `interrogate`, and audit lanes use these severities.
 
 | Severity | Meaning |
 | --- | --- |

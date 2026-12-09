@@ -29,7 +29,7 @@ Prepare a PR so a reviewer can quickly understand the intent, the important file
 
 ## History cleanup
 
-Only rewrite history when the user asks for it or agrees to the plan. Do not rewrite a branch that has descendant PRs in a stack unless you own the stack, because the rewrite changes every child's base. The [babysit playbook](../poteto-mode/playbooks/babysit.md) step 4 explains that rule.
+Only rewrite history when the user asks for it or agrees to the plan. Do not rewrite a branch that has descendant PRs in a stack unless you own the stack, because the rewrite changes every child's base.
 
 Before rewriting, record the original tree:
 

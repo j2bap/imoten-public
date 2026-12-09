@@ -15,15 +15,11 @@ test("Codex package identity is consistent", () => {
   assert.equal(packageJson.name, "@imoten/poteto-mode-tools");
   assert.match(lock, /"name": "@imoten\/poteto-mode-tools"/);
   assert.doesNotMatch(lock, /@cursor-skill/);
-  const checker = readFileSync(join(scripts, "check-plan.mjs"), "utf8");
-  assert.doesNotMatch(checker, /"\/goal"/);
-  assert.match(checker, /exact `Swarm worker` pair/);
 });
 
 test("tool launchers report the same missing Bun preflight", () => {
   const fixture = mkdtempSync(join(tmpdir(), "pstack-bun-launchers-"));
   for (const launcher of [
-    join(scripts, "orch", "orch"),
     join(scripts, "watch-pr", "watch-pr"),
   ]) {
     const result = spawnSync(launcher, ["--help"], {

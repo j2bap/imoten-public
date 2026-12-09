@@ -14,7 +14,7 @@ You are reviewing changes before you ship them. Close the key issues, verify beh
 ## Owners
 
 - `$dev-review` owns the review, its lanes, and its findings. For a larger diff, it runs the parallel review.
-- The [opening-a-pr playbook](../poteto-mode/playbooks/opening-a-pr.md) owns commits, `$deslop`, `$no-comments`, the PR title and body, and readiness.
+- The [opening-a-pr playbook](../poteto-mode/playbooks/opening-a-pr.md) owns commits, `$deslop`, the PR title and body, and readiness.
 - The [shipping playbook](../poteto-mode/playbooks/shipping.md) owns merging.
 
 ## Workflow

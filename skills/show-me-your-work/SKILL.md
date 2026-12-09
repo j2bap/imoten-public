@@ -7,7 +7,7 @@ description: "Keep a TSV decision trail for long, autonomous, or multi-phase wor
 
 Delegation and optional capabilities follow `../poteto-mode/references/codex-agent-runtime.md`.
 
-For work a human reviews after the fact, a decision trail lets them reconstruct what was decided, why, and on what evidence, without rerunning the work or reading the whole task history. Keep one canonical log so the trail is consistent and a future agent can find it.
+Keep one canonical log.
 
 ## The format
 
@@ -22,7 +22,7 @@ Copy `references/decision-log-template.tsv` (the header row) to start a clean lo
 - **evidence.** A link or path that proves it: commit SHA, PR number, `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
 - **result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
 
-An example, plain-spoken so a reviewer reads it at a glance. This is illustration only. Don't copy these rows into a real log.
+An example, plain-spoken so a reviewer reads it at a glance.
 
 ```
 ts	phase	decision	why	evidence	result
@@ -50,13 +50,12 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## Rules
 
-- One row is one decision or checkpoint.
 - Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
 - Prefer evidence produced by committed scripts over hand-made one-offs (the **encode-lessons-in-structure** principle skill).
 
-## Audit the log against supported task history
+## Audit the log against the transcript
 
-At the end of the run, check the log against the current task through supported task-history APIs. If that surface is unavailable, use the active conversation digest plus live git and artifact state. Do not scrape a private host store. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+At the end of the run, before handing back, check the log told the truth. Read this run's transcript through the supported Codex task-history API. If that surface is unavailable, use the active conversation digest plus live git and artifact state. Do not scrape a private host store. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.
@@ -66,10 +65,10 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, choose one exact pair from `Independent verifiers` in the shared pstack model-role map. Prefer a model different from the parent's observable model, and fix the pair before dispatch. Use an installed profile or a generic independent agent with that same pair. If the pair cannot run, skip the lane, do not claim cross-model review, and report the limitation. Do not inherit or substitute a model. The reviewer reads the audit trail and supported task history or digest, then flags what the user should inspect.
+Before handing back, spawn a subagent with one exact pair from `Independent verifiers` in the shared pstack model-role map. Prefer a model different from the parent's observable model, and fix the pair before dispatch. If the pair cannot run, skip the lane, do not claim cross-model review, and report the limitation. Do not inherit or substitute a model. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in task history, receipts, or live state.
+- Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 

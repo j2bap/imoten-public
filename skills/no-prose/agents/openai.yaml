@@ -1,0 +1,6 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Turn agent-facing prose into checks and prune the rest"
+  default_prompt: "Use $no-prose for this request."
+policy:
+  allow_implicit_invocation: false

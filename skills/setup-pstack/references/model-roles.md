@@ -20,12 +20,6 @@ Every remote role and panel lane uses an exact model and reasoning-effort pair. 
 | Hillclimb delegate | `gpt-6-astra` | `low` |
 | Hardest tasks | `gpt-6-astra` | `max` |
 | How explorer | `gpt-6-luna` | `max` |
-| Why investigator | `gpt-6-astra` | `low` |
-| Why synthesizer | `gpt-6-astra` | `low` |
-| Reflect tooling | `gpt-6-astra` | `low` |
-| Reflect judgment | `gpt-6-astra` | `low` |
-| Reflect divergent | `gpt-6-astra` | `low` |
-| Reflect synthesizer | `gpt-6-astra` | `low` |
 | Swarm worker | `gpt-6-luna` | `high` |
 
 ## Recommended local map
@@ -38,7 +32,7 @@ The local operator is provisional under [ADR 0007](../../../docs/adr/0007-gate-m
 
 ## Shared review panel
 
-Use this ordered panel for `Arena runners`, `Arena cross-judges`, `Architect runners`, `Interrogate reviewers`, and `Independent verifiers`. `thermos` uses entries 1 and 2 for its two reviewers:
+Use this ordered panel for `Arena runners`, `Arena cross-judges`, `Interrogate reviewers`, and `Independent verifiers`:
 
 1. `gpt-6-luna` with `max`
 2. `gpt-6-astra` with `low`

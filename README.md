@@ -8,7 +8,7 @@
 
 </div>
 
-Imoten is a Codex-first derivative of [pstack](https://github.com/cursor/plugins/tree/main/pstack). Claude Code loads the same skill tree. The plugin contains 82 skills and 23 Poteto Mode playbooks.
+Imoten is a Codex-first derivative of [pstack](https://github.com/cursor/plugins/tree/main/pstack). Claude Code loads the same skill tree. The plugin contains 83 skills and 22 Poteto Mode playbooks.
 
 Use `$imoten:poteto-mode` for a substantial engineering task. It selects a focused playbook, records proof, and calls narrower skills only when the work needs them. The parent task owns integration, external writes, commits, pushes, and the final result.
 
@@ -84,18 +84,21 @@ The other skills are useful when you want one specific operation:
 | [`$why`](./skills/why/SKILL.md) | Reconstruct why code reached its current shape from available evidence. |
 | [`$recall`](./skills/recall/SKILL.md) | Rebuild recent project context through supported task history and live state. |
 | [`$ketchup`](./skills/ketchup/SKILL.md) | Summarize what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone. |
+| [`$statechart`](./skills/statechart/SKILL.md) | Check a TLA+ model or a Lean 4 proof and show it as a chart. |
+| [`$ketchup-video`](./skills/ketchup-video/SKILL.md) | Show the chat catch-up as a short subtitled video. |
 | [`$in-your-own-words`](./skills/in-your-own-words/SKILL.md) | Play back your goal and the problem before the agent starts. |
-| [`$sharpen`](./skills/sharpen/SKILL.md) | Approach a task the way a top expert would, aimed at what you want, without overspecifying it or deciding your choices for you. |
+| [`$sharpen`](./skills/sharpen/SKILL.md) | Return a deeper rewritten prompt with expert methods and an outside check. Leave your choices open and do not perform the task. |
+| [`$reframe`](./skills/reframe/SKILL.md) | Learn the expert words for what you are building, then rewrite your description with them. |
 | [`$architect`](./skills/architect/SKILL.md) | Settle types, callers, and module boundaries before implementation. |
 | [`$arena`](./skills/arena/SKILL.md) | Compare isolated attempts at the same brief. |
 | [`$swarm`](./skills/swarm/SKILL.md) | Cover independent slices or races and aggregate the result. |
-| [`$interrogate`](./skills/interrogate/SKILL.md) | Run a skeptical, multi-lens review of a diff. |
+| [`$interrogate`](./skills/interrogate/SKILL.md) | Try to break a diff and keep only findings proven by a run. |
 | [`$dev-review`](./skills/dev-review/SKILL.md) | Check correctness, architecture, security, and release risk. |
-| [`$thermo-nuclear-code-quality-review`](./skills/thermo-nuclear-code-quality-review/SKILL.md) | Run the harsh maintainability and structure persona. |
 | [`$yeon`](./skills/yeon/SKILL.md) | Combine existing CLI commands and return a compact result. |
 | [`$tdd`](./skills/tdd/SKILL.md) | Reproduce a bug with a failing test before fixing it. |
 | [`$no-comments`](./skills/no-comments/SKILL.md) | Review comments and remove ones that do not earn their place. |
 | [`$unslop`](./skills/unslop/SKILL.md) | Remove vague or machine-shaped prose. |
+| [`$no-prose`](./skills/no-prose/SKILL.md) | Replace enforceable agent-facing prose with code and checks, and prune the rest by blinded ablation. |
 | [`$umamusume-naming`](./skills/umamusume-naming/SKILL.md) | Use Umamusume character names for Codex-owned codenames. |
 | [`$show-me-your-work`](./skills/show-me-your-work/SKILL.md) | Keep a reviewable `decisions.tsv` trail. |
 | [`$setup-benny`](./skills/setup-benny/SKILL.md) | Inspect or configure the dormant Benny polling pack. |
@@ -106,7 +109,6 @@ The other skills are useful when you want one specific operation:
 | [`$control-ui`](./skills/control-ui/SKILL.md), [`$control-cli`](./skills/control-cli/SKILL.md) | Drive a live web, IDE, Electron, CLI, or TUI surface. |
 | [`$fix-ci`](./skills/fix-ci/SKILL.md), [`$loop-on-ci`](./skills/loop-on-ci/SKILL.md) | Fix failing PR or MR checks once, or until green. |
 | [`$review-and-ship`](./skills/review-and-ship/SKILL.md) | Review, test, commit, and open or update the PR, without merging. |
-| [`$thermos`](./skills/thermos/SKILL.md) | Run the deep audit and the maintainability review together. |
 | [`$advisor`](./skills/advisor/SKILL.md) | Consult the `Hardest tasks` role at key checkpoints. |
 | [`$cli-for-agents`](./skills/cli-for-agents/SKILL.md) | Design or review a CLI that agents can drive. |
 | [`$check-agent-compatibility`](./skills/check-agent-compatibility/SKILL.md) | Score how well a repository works for agents. |
@@ -120,7 +122,6 @@ Browse the [complete skill directory](./skills/) or read the [Imoten guide](./do
 Imoten       selects the workflow
 Laziness     selects the smallest sound implementation
 dev-review   checks correctness and risk
-thermo       attacks maintainability and structure
 ```
 
 Imoten folds the useful Ponytail rule into `principle-laziness-protocol`. Use the separate Ponytail plugin only when you ask for its audit modes.
@@ -191,6 +192,10 @@ codex plugin marketplace remove imoten-local
 
 Plugin removal does not delete project or user files created by `$setup-pstack` or `$setup-benny`. Use those skills to inspect receipts and remove only unchanged, owned files. Benny configuration and mutable state survive uninstall unless the user separately authorizes a purge.
 
+## New in upstream pstack 0.15.51
+
+Upstream cut most skills and playbooks to shorter text, and Imoten follows it under [ADR 0020](./docs/adr/0020-follow-upstream-cuts.md). [`$reflect`](./skills/reflect/SKILL.md) is one short file with no subagents. [`$architect`](./skills/architect/SKILL.md) is a short brief that routes a large or contested design to [`$arena`](./skills/arena/SKILL.md). [`$why`](./skills/why/SKILL.md) and [`$how`](./skills/how/SKILL.md) are one file each. The Orchestrate playbook is gone, and program-scale work routes to [`$figure-it-out`](./skills/figure-it-out/SKILL.md). Use [`$no-prose`](./skills/no-prose/SKILL.md) to cut agent-facing prose and [`$reframe`](./skills/reframe/SKILL.md) to name what you are building. [`$statechart`](./skills/statechart/SKILL.md) also checks Lean 4 proofs. Imoten no longer ships the thermo review skills; use [`$dev-review`](./skills/dev-review/SKILL.md).
+
 ## Origin and maintenance
 
 This repository contains the modified Codex-first version and Claude Code packaging. It does not publish a raw upstream branch or snapshot commit, and the delivered checkout does not keep an upstream remote.
@@ -205,7 +210,7 @@ Aqua-123's pstack-for-codex
 
 Imoten is the Japanese name for sweet-potato tempura. The name keeps Poteto Mode's small joke while giving this fork its own identity.
 
-[NOTICE](./NOTICE), [`upstream.lock.json`](./upstream.lock.json), and the [compatibility map](./compatibility/pstack-map.json) record the source commit, license, file hashes, and migration status. Skills ported from five other plugins in the same upstream repository have their own lock and map under [`compatibility/plugins/`](./compatibility/plugins/). [UPSTREAM.md](./UPSTREAM.md) explains how maintainers refresh that evidence through a temporary local source checkout.
+[NOTICE](./NOTICE), [`upstream.lock.json`](./upstream.lock.json), and the [compatibility map](./compatibility/pstack-map.json) record the source commit, license, file hashes, and migration status. Skills ported from four other plugins in the same upstream repository have their own lock and map under [`compatibility/plugins/`](./compatibility/plugins/). [UPSTREAM.md](./UPSTREAM.md) explains how maintainers refresh that evidence through a temporary local source checkout.
 
 See [Codex adaptation notes](./docs/codex-adaptation.md) for the behavioral changes and current limits.
 

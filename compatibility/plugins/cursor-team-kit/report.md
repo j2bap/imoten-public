@@ -13,9 +13,9 @@
 | Classification | Files |
 |---|---:|
 | preserved | 1 |
-| adapted | 22 |
+| adapted | 20 |
 | replaced | 1 |
-| provenance-only | 5 |
+| provenance-only | 7 |
 
 ## Upstream refresh delta
 
@@ -27,7 +27,7 @@ No candidate upstream snapshot was supplied, or it matches the lock.
 |---|---|---|---|
 | `.cursor-plugin/plugin.json` | replaced | `.codex-plugin/plugin.json` | manifest, installed-plugin |
 | `agents/ci-watcher.md` | adapted | `skills/loop-on-ci/SKILL.md` | skill-behavior |
-| `agents/thermo-nuclear-code-quality-review.md` | adapted | `skills/thermos/references/reviewer-brief.md` | skill-behavior |
+| `agents/thermo-nuclear-code-quality-review.md` | provenance-only | — | upstream-provenance |
 | `assets/avatar.png` | provenance-only | — | upstream-hash |
 | `LICENSE` | preserved | `LICENSE-upstream-plugins` | upstream-hash |
 | `README.md` | provenance-only | — | upstream-hash |
@@ -49,7 +49,7 @@ No candidate upstream snapshot was supplied, or it matches the lock.
 | `skills/pr-review-canvas/template.html` | adapted | `skills/pr-review-walkthrough/assets/template.html` | skill-behavior |
 | `skills/review-and-ship/SKILL.md` | adapted | `skills/review-and-ship/SKILL.md` | skill-behavior |
 | `skills/run-smoke-tests/SKILL.md` | adapted | `skills/run-smoke-tests/SKILL.md` | skill-behavior |
-| `skills/thermo-nuclear-code-quality-review/SKILL.md` | adapted | `skills/thermo-nuclear-code-quality-review/SKILL.md` | skill-behavior |
+| `skills/thermo-nuclear-code-quality-review/SKILL.md` | provenance-only | — | upstream-provenance |
 | `skills/verify-this/SKILL.md` | adapted | `skills/verify-this/SKILL.md` | skill-behavior |
 | `skills/weekly-review/SKILL.md` | adapted | `skills/weekly-review/SKILL.md` | skill-behavior |
 | `skills/what-did-i-get-done/SKILL.md` | adapted | `skills/what-did-i-get-done/SKILL.md` | skill-behavior |

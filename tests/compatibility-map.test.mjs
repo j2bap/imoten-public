@@ -19,8 +19,8 @@ test("every locked upstream path has one complete compatibility entry", async ()
   const map = JSON.parse(await fs.readFile(path.join(root, "compatibility/pstack-map.json"), "utf8"));
   const result = validateCompatibility(lock, map);
   assert.deepEqual(result.errors, []);
-  assert.equal(map.entries.length, 172);
-  assert.equal(new Set(map.entries.map((entry) => entry.upstreamPath)).size, 172);
+  assert.equal(map.entries.length, 643);
+  assert.equal(new Set(map.entries.map((entry) => entry.upstreamPath)).size, 643);
 
   const logo = map.entries.find((entry) => entry.upstreamPath === "assets/logo.png");
   assert.equal(logo.classification, "provenance-only");

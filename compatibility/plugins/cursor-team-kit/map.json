@@ -41,14 +41,18 @@
     {
       "upstreamPath": "agents/thermo-nuclear-code-quality-review.md",
       "upstreamSha256": "4d15c05be503f9fdb795a292807334558e7619ffc2fd75ddbc9e97e0d6312234",
-      "classification": "adapted",
-      "derivedPath": "skills/thermos/references/reviewer-brief.md",
+      "classification": "provenance-only",
       "preservedInvariants": [
-        "the subagent persona becomes a portable prompt dispatched through the runtime contract"
+        "the removed thermo review skills stay out of the plugin"
       ],
       "validations": [
-        "skill-behavior"
-      ]
+        "upstream-provenance"
+      ],
+      "refreshDisposition": {
+        "upstreamSha256": "4d15c05be503f9fdb795a292807334558e7619ffc2fd75ddbc9e97e0d6312234",
+        "disposition": "removed-by-owner",
+        "rationale": "The owner removed the thermo review skills on 2026-12-09; dev-review remains the review skill."
+      }
     },
     {
       "upstreamPath": "assets/avatar.png",
@@ -301,14 +305,18 @@
     {
       "upstreamPath": "skills/thermo-nuclear-code-quality-review/SKILL.md",
       "upstreamSha256": "7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f",
-      "classification": "adapted",
-      "derivedPath": "skills/thermo-nuclear-code-quality-review/SKILL.md",
+      "classification": "provenance-only",
       "preservedInvariants": [
-        "the skill keeps its upstream purpose and guardrails with Imoten runtime, forge, and verdict rules"
+        "the removed thermo review skills stay out of the plugin"
       ],
       "validations": [
-        "skill-behavior"
-      ]
+        "upstream-provenance"
+      ],
+      "refreshDisposition": {
+        "upstreamSha256": "7faca08b51b643b2ddd0836f92af15574444024685dcc1e677dbbb39ae8c9e8f",
+        "disposition": "removed-by-owner",
+        "rationale": "The owner removed the thermo review skills on 2026-12-09; dev-review remains the review skill."
+      }
     },
     {
       "upstreamPath": "skills/verify-this/SKILL.md",

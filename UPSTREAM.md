@@ -1,13 +1,13 @@
 # Upstream maintenance
 
-This repository derives from `pstack` in `https://github.com/cursor/plugins`. The locked source is version `0.15.28` at commit `d457567332aa6989e753ea289f30ea2bfbc80bc0`.
+This repository derives from `pstack` in `https://github.com/cursor/plugins`. The locked source is version `0.15.51` at commit `e8c120c934bfba4e95da2644a9fa573181c92bff`.
 
 The delivered repository contains only the modified Codex version. Do not push a raw upstream branch or snapshot commit. Do not keep an upstream remote in the delivered checkout.
 
 ## Provenance files
 
 - [`NOTICE`](./NOTICE) records attribution and the source commit.
-- [`upstream.lock.json`](./upstream.lock.json) records the 172 source paths, sizes, and SHA-256 hashes.
+- [`upstream.lock.json`](./upstream.lock.json) records the 573 source paths, sizes, and SHA-256 hashes.
 - [`compatibility/pstack-map.json`](./compatibility/pstack-map.json) assigns each source path a Codex path, classification, invariant, and validation.
 - [`compatibility/report.md`](./compatibility/report.md) is the generated human-readable report.
 
@@ -19,12 +19,12 @@ Use a temporary local source checkout. The import helper removes its own tempora
 node scripts/import-upstream.mjs \
   --source https://github.com/cursor/plugins \
   --subdirectory pstack \
-  --commit d457567332aa6989e753ea289f30ea2bfbc80bc0 \
+  --commit e8c120c934bfba4e95da2644a9fa573181c92bff \
   --verify-lock \
   --dry-run
 ```
 
-The command must report `Verified 172 files`.
+The command must report `Verified 643 files`.
 
 ## Review a newer source commit
 
@@ -76,7 +76,7 @@ Imoten skips three kinds of upstream change:
 
 ## Other upstream plugins
 
-Imoten also ports skills from five other plugins in the same repository. Each has its own lock, map, and report under `compatibility/plugins/<upstream-directory>/`, as [ADR 0016](./docs/adr/0016-track-each-upstream-plugin-with-its-own-lock.md) records. The skills use Imoten names, so only these files and `NOTICE` name the source plugin.
+Imoten also ports skills from four other plugins in the same repository. Each has its own lock, map, and report under `compatibility/plugins/<upstream-directory>/`, as [ADR 0016](./docs/adr/0016-track-each-upstream-plugin-with-its-own-lock.md) records. The skills use Imoten names, so only these files and `NOTICE` name the source plugin.
 
 To review a newer commit for one plugin, pass its lock and map:
 
@@ -123,3 +123,29 @@ Imoten skips three kinds of upstream change:
 - Removal-only cuts in `sharpen`, `swarm`, the `interrogate` lead-judgment reference, and the type-system and migrate-callers principles. [ADR 0015](./docs/adr/0015-keep-guardrails-upstream-cuts-for-one-model.md) keeps them.
 
 Every one of the 30 changed or added source paths has a refresh disposition in the compatibility map.
+
+## Version 0.15.36 refresh
+
+This refresh ports Lauren Tan's pstack changes through commit `1ba91fc25c0977741dd0e267849e6234b037ed0a`. It adds `statechart`, its compiler and tests, and `ketchup-video`. It fixes matching inline code spans, fork-aware PR stacks, and polling sleeps that pass the deadline. `sharpen` now returns a rewritten prompt. `interrogate` reports only findings proven by a run. Arena tries eligible cross-judges in order and skips the judge when none can run.
+
+Autopilot-stack now prepares verified PRs and stacks only dependent work. Each owner writes its own branch. Orchestrate uses supported agent tools and an explicit state root, so the old `orch` store and CLI are removed. See [ADR 0019](./docs/adr/0019-use-native-orchestrate-tools.md).
+
+Imoten retains its exact model-role pairs, Codex lifecycle and isolation rules, forge selection, and operator merge gates. It skips Claude Code installation claims and the GNU stat/date fix for Cursor transcript paths, because its worktree audit does not read those paths. Removal-only guardrails remain under ADR 0015. The old interrogate references remain as historical guardrails, but the new skill explicitly supersedes their output buckets and unproven structural findings.
+
+The lock and map account for all 573 source paths. Every changed or added path has a refresh disposition; deleted `orch` paths leave the lock with the removed runtime. The statechart compiler needs a TypeScript-capable runtime. Its Java tests need Java and a `TLA2TOOLS` jar. Use Node 24 for the statechart test command when your default Node is older than 22.18:
+
+```bash
+cd skills/statechart/scripts
+bun install --frozen-lockfile
+npx --yes node@24 --disable-warning=ExperimentalWarning --test test/*.test.ts
+```
+
+## Version 0.15.51 refresh
+
+This refresh ports Lauren Tan's pstack changes through commit `e8c120c934bfba4e95da2644a9fa573181c92bff`. Upstream cut most skills and playbooks to shorter text. `reflect` is one short file with no subagents. `architect` is a short brief that routes a large or contested design to `arena`. `why` and `how` are one file each, and `how` runs one read-only agent. The Orchestrate playbook and `check-plan.mjs` are deleted, and program-scale work routes to `figure-it-out`. `poteto-mode/worker.md` gives started agents the operator's rules. The release adds `no-prose`, `reframe`, the Eval playbook controls, and Lean 4 proof charts in `statechart`.
+
+[ADR 0020](./docs/adr/0020-follow-upstream-cuts.md) supersedes ADR 0015, so this refresh also takes the cuts that earlier refreshes kept. Local text remains only for Codex adaptations and for other active ADRs. Imoten skips upstream's Opus 5.5 routing, the xhigh effort cap, and the panel models, because [ADR 0002](./docs/adr/0002-require-exact-model-role-pairs.md) requires exact model-role pairs. Setup retires the Why, Reflect, and Architect runner roles that the new skills no longer use, and keeps `How explorer` and `Hardest tasks`.
+
+The owner removed the `thermos`, `thermo-nuclear-review`, and `thermo-nuclear-code-quality-review` skills, which came from separate upstream plugins. The `thermos` provenance set is deleted, and the two `cursor-team-kit` entries are provenance-only.
+
+The lock and map account for all 643 source paths. The 24 deleted source paths leave the lock with their derived files.

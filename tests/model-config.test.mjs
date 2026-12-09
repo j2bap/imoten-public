@@ -41,8 +41,9 @@ test("the recommended role table is machine-readable", async () => {
   assert.deepEqual(roles.get("Performance delegate"), { model: "gpt-6-astra", reasoning_effort: "low" });
   assert.deepEqual(roles.get("Hillclimb delegate"), { model: "gpt-6-astra", reasoning_effort: "low" });
   assert.deepEqual(roles.get("Hardest tasks"), { model: "gpt-6-astra", reasoning_effort: "max" });
-  assert.deepEqual(roles.get("Why synthesizer"), { model: "gpt-6-astra", reasoning_effort: "low" });
-  assert.deepEqual(roles.get("Reflect synthesizer"), { model: "gpt-6-astra", reasoning_effort: "low" });
+  for (const retired of ["Why investigator", "Why synthesizer", "Reflect tooling", "Reflect judgment", "Reflect divergent", "Reflect synthesizer"]) {
+    assert.equal(roles.has(retired), false, retired);
+  }
   assert.deepEqual(roles.get("Swarm worker"), { model: "gpt-6-luna", reasoning_effort: "high" });
   assert.deepEqual(parseRecommendedLocalRoles(content).get("Local operator"), {
     backend: "omlx",
