@@ -5,9 +5,7 @@ description: Run an evidence-based pre-merge review when correctness, contracts,
 
 # Dev review
 
-Review the change through several independent engineering lenses, verify each claim against the code or a test, and return one deduplicated report.
-
-Read [references/lenses.md](references/lenses.md) before selecting reviewers. Give each selected reviewer its matching persona file and require it to read that file before reviewing.
+Review the change yourself in one pass, verify each claim against the code or a test, and return one deduplicated report.
 
 ## 1. Resolve the review target
 
@@ -22,15 +20,11 @@ Read [references/lenses.md](references/lenses.md) before selecting reviewers. Gi
 
 Do not review generated files, vendored code, or unrelated dirty-checkout changes unless they affect the contract under review.
 
-## 2. Select lenses
+## 2. Review scope
 
-Always run the complexity, craft, and testing persona lenses. The primary reviewer also owns product and architecture context.
+Review alone. Do not start subagents. Cover correctness, contracts, runtime, distributed-systems, security, performance and operations, complexity, craft, and testing as the change needs them. You also own product and architecture context. For a cross-repository change, review each side and the shared boundary.
 
-Add the applicable runtime, distributed-systems, security, and performance/operations lenses. For a cross-repository change, assign one reviewer to each side and one reviewer to the shared boundary.
-
-Before expensive review lanes, batch bounded triage questions through [the typed classifier decision protocol](../poteto-mode/references/jev-decision-protocol.md), such as severity, security-review need, and reviewer effort. After the reviewer writes the finding and its strongest false-positive case, use the adapter's typed score for the finding confidence. The parent and reviewers still prove findings against the code, and neither classifier provider decides whether an unverified finding is real.
-
-Use parallel subagents when slots are available. Give each reviewer the repository path, diff range, changed-file slice, tech inventory, and its lens. Do not give reviewers suspected findings or the desired verdict.
+Before reviewing, batch bounded triage questions through [the typed classifier decision protocol](../poteto-mode/references/jev-decision-protocol.md), such as severity and security-review need. After you write a finding and its strongest false-positive case, use the adapter's typed score for the finding confidence. You still prove findings against the code, and neither classifier provider decides whether an unverified finding is real.
 
 ## 3. Finding contract
 

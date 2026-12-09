@@ -12,26 +12,7 @@ test("dev-review keeps its severity scale and security scope", async () => {
   assert.match(dev, /security/i);
 });
 
-test("the hand-picked dev-review personas remain", async () => {
-  const personas = {
-    "a11y.md": /Heydon Pickering/,
-    "be-security.md": /Filippo Valsorda.*Tavis Ormandy/s,
-    "build-perf.md": /Rich Harris.*Evan You/s,
-    "complexity.md": /John Ousterhout/,
-    "craft.md": /John Carmack.*Linus Torvalds/s,
-    "data-layer.md": /Markus Winand.*D\. Richard Hipp/s,
-    "design-eng.md": /Rauno Freiberg.*Emil Kowalski/s,
-    "distsys.md": /Martin Kleppmann.*Kyle Kingsbury.*Jeff Dean/s,
-    "fe-security.md": /Mike West/,
-    "language-runtime.md": /Brian Goetz.*Joshua Bloch/s,
-    "perf-ops.md": /Brendan Gregg.*Mike Acton/s,
-    "react.md": /Sebastian Markbåge.*Dan Abramov/s,
-    "testing.md": /John Hughes.*Will Wilson.*Gary Bernhardt/s,
-    "types.md": /Anders Hejlsberg/,
-  };
-
-  for (const [file, pattern] of Object.entries(personas)) {
-    const lens = await fs.readFile(path.join(root, "skills/dev-review/references/lenses", file), "utf8");
-    assert.match(lens, pattern, file);
-  }
+test("the React review lens that tracen reads keeps its personas", async () => {
+  const lens = await fs.readFile(path.join(root, "skills/dev-review/references/lenses/react.md"), "utf8");
+  assert.match(lens, /Sebastian Markbåge.*Dan Abramov/s);
 });

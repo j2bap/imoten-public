@@ -32,8 +32,8 @@ test("a missing installed resource fails with its owning skill", async (context)
     recursive: true,
     filter: (source) => !path.relative(root, source).split(path.sep).some((part) => [".git", ".worktrees", ".audit", "node_modules"].includes(part)),
   });
-  await fs.rm(path.join(temporary, "skills/dev-review/references/lenses.md"));
+  await fs.rm(path.join(temporary, "skills/advisor/references/briefing-template.md"));
 
   const report = await validatePlugin(temporary, { probeBun: false });
-  assert.match(report.errors.join("\n"), /dev-review.*references\/lenses\.md/);
+  assert.match(report.errors.join("\n"), /advisor.*references\/briefing-template\.md/);
 });
